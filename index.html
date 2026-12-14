@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meta Hack Club YSWS</title>
+
+  <style>
+    
+    @font-face {
+      font-family: "Phantom Sans";
+      src: url("https://assets.hackclub.com/fonts/Phantom_Sans_0.7/Regular.woff2") format("woff2");
+      font-weight: 400;
+    }
+   
+
+   
+    :root {
+      --red: #ec3750;
+      --red-text: #be1e3a;
+      --orange: #ff8c37;
+      --yellow: #f1c40f;
+      --ink: #17171d;
+      --cream: #fff6eb;
+
+      --bg: #ffffff;
+      --text: #17171d;
+      --card: #f9fafc;
+      --muted: rgba(23, 23, 29, 0.7);
+      --border: rgba(0, 0, 0, 0.08);
+
+      --heading-font: Georgia, serif; /* swap for Zarathustra if you add the font file */
+      --body-font: "Phantom Sans", system-ui, sans-serif;
+    }
+
+    
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #17171d;
+        --text: #fff6eb;
+        --card: #1f1f27;
+        --muted: rgba(255, 246, 235, 0.7);
+        --border: rgba(255, 255, 255, 0.08);
+        --red-text: #ff5c72;
+      }
+    }
+
+
+
+
+
+
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+
+
+
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px; 
+    }
+
+
+
+    body {
+      font-family: var(--body-font);
+      font-size: 18px;
+      line-height: 1.5;
+      background: linear-gradient(180deg, rgba(245, 50, 76, 0.04) 60%, rgba(252, 61, 86, 0.4) 100%);
+      color: var(--text);
+    }
+
+
+    h1, h2, h3 {
+      font-family: var(--heading-font);
+      font-weight: 400;
+    }
+
+
+    a {
+      color: var(--red-text);
+    }
+
+
+
+
+
+    .wrap {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 20px 80px;
+    }
+
+
+
+
+
+   
+    .topbar {
+      position: sticky;
+      top: 16px;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      padding: 8px 12px 8px 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 9999px;
+    }
+
+
+
+
+    .logo {
+      font-family: var(--heading-font);
+      font-size: 24px;
+    }
+
+
+
+
+    .logo span {
+      color: var(--red-text);
+    }
+
+
+
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 8px 14px;
+      border-radius: 9999px;
+    }
+
+
+
+    .nav-links a:hover {
+      background: var(--border);
+      color: var(--text);
+    }
+
+
+
+
+    /* /* hero section */
+    .hero {
+      text-align: center;
+      padding: 80px 0 60px;
+    }
+
+
+    .badge {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 15px;
+      padding: 6px 16px;
+      border-radius: 9999px;
+      margin-bottom: 20px;
+    }
+
+
+
+
+    .hero h1 {
+      font-size: clamp(3rem, 11vw, 5.5rem);
+      line-height: 0.95;
+      margin-bottom: 20px;
+    }
+
+
+
+    .hero h1 span {
+      /* color: var(--red-text); */
+
+      background: linear-gradient( 90deg,
+       #338eda,
+       #a633d6,
+       #ec3750,
+       #ff8c37,
+       #338eda);
+       BACKGROUND-SIZE:200% 100%;
+       -webkit-background-clip:text;
+       background-clip: text;
+       -webkit-text-fill-color: transparent;
+       color: transparent;
+       animation: flow 2s linear  infinite;
+
+
+    }
+
+
+
+    .lead {
+      max-width: 520px;
+      margin: 0 auto 30px;
+      font-size: 20px;
+      color: var(--muted);
+    }
+
+
+
+    .btn {
+      display: inline-block;
+      font-weight: 700;
+      font-size: 18px;
+      padding: 14px 30px;
+      margin: 0 6px 10px;
+      border-radius: 9999px;
+      text-decoration: none;
+      transition: transform 0.3s;
+    }
+
+
+
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+
+
+    .btn-red {
+      background: var(--red);
+      color: white;
+    }
+
+
+
+    .btn-plain {
+      background: var(--card);
+      color: var(--text);
+      border: 2px solid var(--border);
+    }
+
+    /* ---- sect ---- */
+    section {
+      padding-top: 60px;
+    }
+
+
+
+
+    h2 {
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+
+
+
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+
+
+
+
+    .card h3 {
+      font-size: 26px;
+      margin-bottom: 14px;
+    }
+
+
+
+
+    .card p {
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+
+
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+
+
+    .intro {
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+
+/* 
+    .note {
+      background: var(--cream);
+      color: var(--ink);
+      border-left: 6px solid var(--orange);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin: 18px 0;
+      font-weight: 700;
+    } */
+
+
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+
+
+
+
+    @media (max-width: 640px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+
+
+
+
+    .list {
+      list-style: none;
+    }
+
+
+
+    .list li {
+      position: relative;
+      padding-left: 24px;
+      margin-bottom: 12px;
+    }
+
+
+
+    .list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--red);
+      
+    }
+
+
+    .list li p {
+      margin: 2px 0 0;
+    }
+
+    
+
+
+
+
+
+    .step {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 18px 22px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+
+
+    .step-num {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--red);
+      color: white;
+      font-family: var(--heading-font);
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+
+
+    .step strong {
+      display: block;
+      font-size: 20px;
+    }
+
+
+
+    .step span {
+      color: var(--muted);
+    }
+
+   
+
+
+    .prizes {
+      border: 3px dashed var(--orange);
+      border-radius: 24px;
+      background: var(--card);
+      padding: 36px 20px;
+      text-align: center;
+      font-family: var(--heading-font);
+      font-size: 30px;
+      line-height: 1.3;
+    }
+
+    .prizes-note {
+      margin-top: 14px;
+      color: var(--muted);
+    }
+
+
+
+
+    .cta {
+      margin-top: 60px;
+      padding: 60px 20px;
+      text-align: center;
+      background: var(--orange);
+      color: white;
+      border-radius: 24px;
+    }
+
+    .cta h2 {
+      margin-bottom: 10px;
+    }
+
+
+
+    footer {
+      text-align: center;
+      padding-top: 50px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+
+
+    footer p {
+      margin-bottom: 6px;
+    }
+
+   @keyframes flow {
+  to { background-position: 200% center; }
+}
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn { transition: none; }
+    }
+    @font-face {
+      font-family: "Phantom Sans";
+      src: url("https://assets.hackclub.com/fonts/Phantom_Sans_0.7/Bold.woff2") format("woff2");
+      font-weight: 700;
+    }
+
+  </style>
+</head>
+
+<body>
+  <a href="https://hackclub.com/">
+            <img style="position: absolute; top: 0; left: 10px; border: 0; width: 256px; z-index: 999;" src="https://assets.hackclub.com/flag-orpheus-top.svg" alt="Hack Club"/></a>
+
+  <div class="wrap">
+
+    <header class="topbar">
+      <div class="logo">Hack Club <span>YSWS</span></div>
+      <nav class="nav-links">
+        <a href="#what">What</a>
+
+        <a href="#ideas">Ideas</a>
+
+        <a href="#how">How</a>
+
+        <a href="#prizes">Prizes</a>
+
+        <a href="#faq">FAQ</a>
+      </nav>
+    </header>
+
+    <div class="hero">
+      <div class="badge">Hack Club YSWS</div>
+      <h1>Greet To HQ<br>
+      <span>META</span></h1>
+      <p class="lead">
+        From a simple page about Hack Club or Zach to a birthday card for a Gappie, make anything technical based on the Hack Club theme.
+      </p>
+      <a href="#how" class="btn btn-red">Let's build!</a>
+      <a href="https://rsvp.soon.it/habibi-its-hack-oasis" class="btn btn-plain">RSVP now!</a>
+    </div>
+
+    <section id="what">
+      <!-- <h2>What is this?</h2> -->
+      <div class="card">
+        <section id="what">
+  <h2>What is this?</h2>
+  <div class="note">
+    <p><b>META  is a You Ship, We Ship program for Hack Clubbers. It's a chance to make something related to Hack Club and show some love for it.
+     You make something related to Hack Club, anything, and when you ship it publicly, we ship you something Hack Club in return, like hoodies and printed T-shirts.
+      A one-page explainer counts. Art counts. Games count.
+     Just bring something you can point at and say "I made this for Hack Club."</b></p>
+  </div>
+</section>
+      </div>
+    </section>
+
+    <section id="ideas">
+      <h2>What can I make?</h2>
+      <p class="intro">Anything that fits the YSWS theme.</p>
+      <div class="two-col">
+        <div class="card">
+          <h3>Anything technical</h3>
+          <ul class="list">
+            <li>Hack Club website's front page</li>
+            <li>A simple web page about Zach</li>
+            <li>A web page about Hack Club</li>
+            <li>Birthday card for Gappies</li>
+            <li>A game about Hack Club</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Anything about Hack Club</h3>
+          <p>If it's about Hack Club, it counts. Web pages, browser extensions, animations and web games are all welcome.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <h2>How it works</h2>
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div>
+          <strong>Make something unusual</strong>
+          <span>A web page, browser extension, animation or web game. You can also journal what you're learning in Hack Club.</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div>
+          <strong>Track your time</strong>
+          <span>Track the time with you put into your project. Prizes are based on the time and effort you invest.</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div>
+          <strong>Ship it publicly</strong>
+          <span>Publish it on GitHub. Private links won't be counted.</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">4</div>
+        <div>
+          <strong>Submit it</strong>
+          <span>Submit it through the form (coming soon).</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">5</div>
+        <div>
+          <strong>Wait for the review</strong>
+          <span>Someone will review your project and give you feedback. It takes less than 3 days.</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">6</div>
+        <div>
+          <strong>Get your prize</strong>
+          <span>Pick anything from tha SHOP.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="prizes">
+      <h2>Prizes</h2>
+      <div class="prizes">
+       
+        <img src=" https://shop.hackclub.com/_next/image?url=%2Fgifts%2Fvest.jpg&w=256&q=75"> 
+        <img src = "https://shop.hackclub.com/_next/image?url=%2Fgifts%2Ftee.jpg&w=256&q=75">
+        <p class="prizes-note">Suggest prizes that you want. The most awesome builder gets a special prize from HQ.</p>
+      </div>
+      
+    </section>
+
+    <section id="faq">
+      <h2>FAQ</h2>
+      <div class="card">
+        <ul class="list">
+          <li>
+            <strong>Am I eligible to participate?</strong>
+            <p>Yes, if you are 13 to 18 years old.</p>
+          </li>
+          <li>
+            <strong>What counts as Hack Club flavored?</strong>
+            <p>Anything that matches Hack Club's values and mission.</p>
+          </li>
+          <li>
+            <strong>Can I use AI?</strong>
+            <p>Yes, but it must be less than 30%. We encourage you not to use AI to write the code.</p>
+          </li>
+          <li>
+            <strong>I have zero coding experience.</strong>
+            <p>No worries! We have resources to help you learn and make your project.</p>
+          </li>
+          <li>
+            <strong>Is it free?</strong>
+            <p>Yes, it's completely free to participate.</p>
+          </li>
+          <li>
+            <strong>Is double-dipping allowed?</strong>
+            <p>No, double-dipping is not allowed.</p>
+          </li>
+        </ul>
+        <p>Have a question? Hop into the Slack channel.</p>
+      </div>
+    </section>
+    
+
+    <div class="cta">
+      <h2>Get started!</h2>
+      <p><strong>Ready to join the fun?</strong> Start building now and win prizes!</p>
+    </div>
+
+    <footer>
+      <p><a href="https://hackclub.com" target="_blank" rel="noopener noreferrer">Hack Club</a></p>
+      
+      <a href ="https://hackclub.com/privacy-and-terms" target="_blank">Privacy</a>
+      <p> &copy; Made with love for Teens by Teens </p>
+    </footer>
+
+  </div>
+  <script src="https://unpkg.com/typed.js@3.0.0/dist/typed.umd.js">
+    
+  </script>
+  <script>
+    var typed = new Typed('.badge', {
+        strings: ["Hack Club YSWS", "Make something for Hack Club"],
+        typeSpeed: 50,
+        backSpeed: 30,
+       loop: true
+      });
+  </script>
+</body>
+</html>
