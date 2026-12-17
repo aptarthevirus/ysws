@@ -1,8 +1,7 @@
 # Welcome to META
-### Meta is a Hack Club YSWS (You ship, we ship) prgram where teens like yourself can design and build projects, get reward.
+### META is a Hack Club YSWS (You Ship, We Ship) program where teens like yourself can design and build projects and get rewards.
 
 # How it works
-### come up with hack club themed idas like a game, website, greeting card, animation so on. anything palyable.
+### Come up with Hack Club themed ideas like a game, website, greeting card, animation and so on. Anything playable.
 
-# JS GO THROUGH THE DEMO LINK
-
+# Just go through the demo link

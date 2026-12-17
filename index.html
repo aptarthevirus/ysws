@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Meta Hack Club YSWS</title>
+  <meta name="description" content="META is a Hack Club You Ship, We Ship program: build something about Hack Club, ship it publicly, and get Hack Club swag in return." />
 
   <style>
     
@@ -72,7 +73,7 @@
       font-family: var(--body-font);
       font-size: 18px;
       line-height: 1.5;
-      background: linear-gradient(180deg, rgba(245, 50, 76, 0.04) 60%, rgba(252, 61, 86, 0.4) 100%);
+      background: linear-gradient(180deg, rgba(245, 50, 76, 0.04) 60%, rgba(252, 61, 86, 0.4) 100%), var(--bg);
       color: var(--text);
     }
 
@@ -95,6 +96,31 @@
       max-width: 1000px;
       margin: 0 auto;
       padding: 0 20px 80px;
+    }
+
+    .flag {
+      position: absolute;
+      top: 0;
+      left: 10px;
+      z-index: 999;
+    }
+
+    .flag img {
+      display: block;
+      width: 256px;
+      height: auto;
+      border: 0;
+    }
+
+    /* Keep the flag from covering the logo and nav on narrower screens */
+    @media (max-width: 1200px) {
+      .flag img {
+        width: 140px;
+      }
+
+      .wrap {
+        padding-top: 72px;
+      }
     }
 
 
@@ -440,7 +466,7 @@
       padding: 60px 20px;
       text-align: center;
       background: var(--orange);
-      color: white;
+      color: var(--ink);
       border-radius: 24px;
     }
 
@@ -481,8 +507,8 @@
 </head>
 
 <body>
-  <a href="https://hackclub.com/">
-            <img style="position: absolute; top: 0; left: 10px; border: 0; width: 256px; z-index: 999;" src="https://assets.hackclub.com/flag-orpheus-top.svg" alt="Hack Club"/></a>
+  <a class="flag" href="https://hackclub.com/">
+    <img src="https://assets.hackclub.com/flag-orpheus-top.svg" width="280" height="158" alt="Hack Club"/></a>
 
   <div class="wrap">
 
@@ -509,21 +535,16 @@
         From a simple page about Hack Club or Zach to a birthday card for a Gappie, make anything technical based on the Hack Club theme.
       </p>
       <a href="#how" class="btn btn-red">Let's build!</a>
-      <a href=https:"//rsvp.soon.it/meta" class="btn btn-plain">RSVP now!</a>
+      <a href="https://rsvp.soon.it/meta" class="btn btn-plain">RSVP now!</a>
     </div>
 
     <section id="what">
-      <!-- <h2>What is this?</h2> -->
       <div class="card">
-        <section id="what">
-  <h2>What is this?</h2>
-  <div class="note">
-    <p><b>META  is a You Ship, We Ship program for Hack Clubbers. It's a chance to make something related to Hack Club and show some love for it.
-     You make something related to Hack Club, anything, and when you ship it publicly, we ship you something Hack Club in return, like hoodies and printed T-shirts.
-      A one-page explainer counts. Art counts. Games count.
-     Just bring something you can point at and say "I made this for Hack Club."</b></p>
-  </div>
-</section>
+        <h2>What is this?</h2>
+        <p><b>META is a You Ship, We Ship program for Hack Clubbers. It's a chance to make something related to Hack Club and show some love for it.
+          You make something related to Hack Club, anything, and when you ship it publicly, we ship you something Hack Club in return, like hoodies and printed T-shirts.
+          A one-page explainer counts. Art counts. Games count.
+          Just bring something you can point at and say "I made this for Hack Club."</b></p>
       </div>
     </section>
 
@@ -563,7 +584,7 @@
         <div class="step-num">2</div>
         <div>
           <strong>Track your time</strong>
-          <span>Track the time with you put into your project. Prizes are based on the time and effort you invest.</span>
+          <span>Track the time you put into your project. Prizes are based on the time and effort you invest.</span>
         </div>
       </div>
 
@@ -595,7 +616,7 @@
         <div class="step-num">6</div>
         <div>
           <strong>Get your prize</strong>
-          <span>Pick anything from tha SHOP.</span>
+          <span>Pick anything from the shop.</span>
         </div>
       </div>
     </section>
@@ -604,8 +625,8 @@
       <h2>Prizes</h2>
       <div class="prizes">
        
-        <img src=" https://shop.hackclub.com/_next/image?url=%2Fgifts%2Fvest.jpg&w=256&q=75"> 
-        <img src = "https://shop.hackclub.com/_next/image?url=%2Fgifts%2Ftee.jpg&w=256&q=75">
+        <img src="https://shop.hackclub.com/_next/image?url=%2Fgifts%2Fvest.jpg&amp;w=256&amp;q=75" width="256" height="256" alt="Hack Club vest">
+        <img src="https://shop.hackclub.com/_next/image?url=%2Fgifts%2Ftee.jpg&amp;w=256&amp;q=75" width="256" height="256" alt="Hack Club T-shirt">
         <p class="prizes-note">Suggest prizes that you want. The most awesome builder gets a special prize from HQ.</p>
       </div>
       
@@ -653,7 +674,7 @@
     <footer>
       <p><a href="https://hackclub.com" target="_blank" rel="noopener noreferrer">Hack Club</a></p>
       
-      <a href ="https://hackclub.com/privacy-and-terms" target="_blank">Privacy</a>
+      <p><a href="https://hackclub.com/privacy-and-terms" target="_blank" rel="noopener noreferrer">Privacy</a></p>
       <p> &copy; Made with love for Teens by Teens </p>
     </footer>
 
